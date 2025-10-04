@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <title>Task</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #FBFAF8;
+      font-family: Arial, sans-serif;
+      color: #111;
+    }
+
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 20px;
+      position: relative;
+    }
+
+    .hero-left {
+      flex: 1;
+      z-index: 2;
+    }
+
+    .hero-left h1 {
+      font-size: 90px;
+      line-height: 1.2;
+    }
+
+    .hero-left p {
+      font-size: 14px;
+      color: #333;
+      max-width: 300px;
+      border-left: 2px dotted orange;
+      border-top: 2px dotted orange;
+      padding-left: 10px;
+      padding-top: 10px;
+      margin-top: 70px;
+      line-height: 1.5;
+    }
+
+    .hero-right {
+      flex: 1;
+      z-index: 2;
+      text-align: right;
+      margin-top: 140px;
+    }
+
+    .hero-right h1 {
+      font-size: 90px;
+      line-height: 1.2;
+      margin-top: 64px;
+    }
+
+    .hero img {
+      position: absolute;
+      top: 48%;
+      left: 45%;
+      transform: translate(-50%, -35%);
+      max-width: 360px;
+      z-index: 1;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin-top: 38px;
+    }
+
+    .feature {
+      background: #fff;
+      border: 1px solid #ddd;
+      padding: 20px;
+      text-align: left;
+    }
+
+    .feature i {
+      font-size: 20px;
+      color: black;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .feature h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .feature p {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.4;
+    }
+
+    .highlight {
+      display: flex;
+      align-items: center;
+      background: #fdf2ef;   
+      border: 1px solid #f2b8a3;  
+      padding: 20px;
+      margin: 60px auto;   
+      border-radius: 4px;
+      max-width: 1340px;    
+      height: auto;        
+    }
+
+    .highlight img {
+      margin-right: 12px;
+      margin-left: 20px;
+      height: 33px;
+    }
+
+    .highlight p {
+      font-size: 24px;
+      color: #222;
+      margin: 0;
+    }
+
+    .inside {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-bottom: 0;
+      align-items: start;     
+    }
+
+    .inside-left img {
+      width: 100%;
+      height: 700px;           
+      object-fit: cover;
+      display: block;         
+    }
+
+    .inside-right {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid black;
+    }
+
+    .inside-right h1 {
+      font-size: 68px;
+      font-weight: 400;
+      margin: 24px 30px;
+    }
+
+    .ingredient {
+      display: flex;
+      flex-direction: column; 
+      align-items: flex-start;
+      border-top: 1px solid black;
+      padding: 30px;
+    }
+
+    .ingredient:last-child {
+      border-bottom: 1px solid black;
+    }
+
+    .ingredient img {
+      width: 50px;
+      height: 50px;
+      margin-bottom: 12px; 
+    }
+
+    .ingredient-text h3 {
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .ingredient-text h3 span {
+      font-size: 14px;
+      font-weight: normal;
+      color: #666;
+    }
+
+    .ingredient-text p {
+      font-size: 14px;
+      color: #333;
+      margin-top: 5px;
+    }
+
+    .not-inside {
+      border-top: 1px solid #000;
+      margin-top: 40px;
+      margin-bottom: 40px;
+      font-family: Arial, sans-serif;
+    }
+
+    .not-header {
+      text-align: right;
+      padding: 20px 10px;
+      text-decoration: underline;
+    }
+
+    .not-header a {
+      font-size: 12px;
+      color: #e85c3f;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .not-title {
+      border-top: 1px solid black;
+      padding: 20px 10px 10px;
+    }
+
+    .not-title h2 {
+      font-size: 22px;
+      font-weight: bold;
+      margin: 0;
+    }
+
+    .not-list {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 15px 42px;
+      border-bottom: 1px solid black;
+    }
+
+    .not-item {
+      font-size: 18px;
+      font-weight: 500;
+      margin: 8px 12px;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 1024px) {
+      .features {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px 20px;
+      }
+
+      .hero img {
+        position: relative;
+        transform: translate(0, 0);
+        margin: 20px auto;
+        width: 50%;
+      }
+
+      .hero-left h1,
+      .hero-right h1 {
+        font-size: 32px;
+      }
+
+      .hero-right {
+        margin-top: 20px;
+        text-align: center;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  
+  <section class="hero">
+    <div class="hero-left">
+      <h1>HAIRS SERUM <br>DOESN'T HAVE</h1>
+      <p>
+        is simply dummy text of the printing and typesetting industry. 
+        Lorem Ipsum has been the industry's standard dummy text ever 
+        since the 1500s, when an unknown
+      </p>
+    </div>
+
+    <img src="2dfbc8ba97.png" alt="Tablet">
+
+    <div class="hero-right">
+      <h1>TO BE YOUR <br> EVERY DAY USE</h1>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="feature">
+      <div class="feature-header">
+        <i class="fa-regular fa-circle-check"></i>
+        <h3>Less gas and pressure</h3>
+      </div>
+      <p>is simply dummy text of the printing and typesetting industry. Lorem Ipsum has</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-header">
+        <i class="fa-regular fa-circle-check"></i>
+        <h3>Reduced water retention</h3>
+      </div>
+      <p>is simply dummy text of the printing and typesetting industry. Lorem Ipsum has</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-header">
+        <i class="fa-regular fa-circle-check"></i>
+        <h3>Gentler digestion</h3>
+      </div>
+      <p>is simply dummy text of the printing and typesetting industry. Lorem Ipsum has</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-header">
+        <i class="fa-regular fa-circle-check"></i>
+        <h3>Calmer gut, calmer you</h3>
+      </div>
+      <p>is simply dummy text of the printing and typesetting industry. Lorem Ipsum has</p>
+    </div>
+  </section>
+
+  <section class="highlight">
+    <img src="icon.png" alt="icon">
+    <p>
+      Formulated with ingredients studied in over 17 clinical trials and backed by leading hair research.
+    </p>
+  </section>
+
+  <section class="inside">
+    <div class="inside-left">
+      <img src="e3e1a7f3557aa330455f66d5e73a3255f2beacfd.png" alt="Serum Bottle">
+    </div>
+
+    <div class="inside-right">
+      <h1>WHAT'S INSIDE <br> EACH TABLET</h1>
+
+      <div class="ingredient">
+        <img src="0af41ea4f3ea92ea11018a1d5948d5e97e512a2a.gif" alt="icon">
+        <div class="ingredient-text">
+          <h3>Ginger Root Extract <span>(150mg)</span></h3>
+          <p>Calms the hair and content and head.</p>
+        </div>
+      </div>
+
+      <div class="ingredient">
+        <img src="0af41ea4f3ea92ea11018a1d5948d5e97e512a2a.gif" alt="icon">
+        <div class="ingredient-text">
+          <h3>Lipase <span>(100mg)</span></h3>
+          <p>Helps break down fats to ease heavy, sluggish hair.</p>
+        </div>
+      </div>
+
+      <div class="ingredient">
+        <img src="0af41ea4f3ea92ea11018a1d5948d5e97e512a2a.gif" alt="icon">
+        <div class="ingredient-text">
+          <h3>Amylase <span>(200mg)</span></h3>
+          <p>Aids carbohydrate digestion to prevent hair fall.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="not-inside">
+    <div class="not-header">
+      <a href="#">SEE ALL INGREDIENTS +</a>
+    </div>
+
+    <div class="not-title">
+      <h2>WHAT'S NOT INSIDE DE-BLOAT</h2>
+    </div>
+
+    <div class="not-list">
+      <div class="not-item"><i class="fa-regular fa-circle-xmark"></i> No fillers</div>
+      <div class="not-item"><i class="fa-regular fa-circle-xmark"></i> No preservatives</div>
+      <div class="not-item"><i class="fa-regular fa-circle-xmark"></i> No artificial flavors</div>
+      <div class="not-item"><i class="fa-regular fa-circle-xmark"></i> No added sugar</div>
+      <div class="not-item"><i class="fa-regular fa-circle-xmark"></i> No gluten</div>
+      <div class="not-item"><i class="fa-regular fa-circle-xmark"></i> No dairy</div>
+      <div class="not-item"><i class="fa-regular fa-circle-xmark"></i> No xyz</div>
+      <div class="not-item"><i class="fa-regular fa-circle-xmark"></i> No GMOs</div>
+    </div>
+  </section>
+  
+</body>
+</html>
